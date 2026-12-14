@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Telegram Media Saver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="#fff" d="M21.6 3.3a1.4 1.4 0 0 0-1.8-.1L2.9 10.3c-.8.3-.8 1.4 0 1.7l4.2 1.4 1.6 5c.2.7 1.1.9 1.6.4l2.3-2.2 4.3 3.2c.6.4 1.4.1 1.6-.6l3.4-14.4c.2-.7-.1-1.2-.3-1.5ZM9.2 13.2l8.9-5.9c.2-.1.4.1.2.3l-7.3 6.6c-.3.3-.5.6-.5 1l-.2 1.9c0 .2-.3.2-.4 0l-1-3.3c-.1-.3 0-.5.3-.6Z"/>
+        </svg>
+      </span>
+      <div class="titles">
+        <h1>Telegram Media Saver</h1>
+        <span id="status-line" class="status">checking…</span>
+      </div>
+    </div>
+    <label class="switch" title="Enable / disable the extension on this browser">
+      <input type="checkbox" id="master-enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main>
+    <section id="not-telegram" class="empty hidden">
+      <p>This tab is not Telegram Web.</p>
+      <p class="dim">Open <a href="https://web.telegram.org/" target="_blank" rel="noreferrer">web.telegram.org</a>, then click the extension again.</p>
+    </section>
+
+    <section id="downloads-section" class="hidden">
+      <h2>Active downloads</h2>
+      <div id="downloads-list"></div>
+    </section>
+
+    <section id="media-section">
+      <div class="section-head">
+        <h2>Media in this tab <span id="media-count" class="chip">0</span></h2>
+        <div class="row-actions">
+          <button id="download-all" class="btn primary" type="button">Download all</button>
+          <button id="clear-list" class="btn ghost" type="button">Clear</button>
+        </div>
+      </div>
+      <p class="hint">Scroll / open media in the chat — everything Telegram streams on this page is catalogued here, then you can save it in original quality.</p>
+      <div id="media-list"></div>
+      <p id="media-empty" class="empty">Nothing detected yet.<br />Open or play a photo/video in the chat, then reopen this popup.</p>
+    </section>
+
+    <details id="settings-box">
+      <summary>Settings</summary>
+      <div class="settings-grid">
+        <label class="setting">
+          <input type="checkbox" id="opt-floating" />
+          <span>Floating download button on videos</span>
+        </label>
+        <label class="setting">
+          <input type="checkbox" id="opt-unhide" />
+          <span>Unhide Telegram's hidden download buttons (Web&nbsp;K)</span>
+        </label>
+        <label class="setting">
+          <input type="checkbox" id="opt-context" />
+          <span>Restore right-click “Save as…” on media</span>
+        </label>
+        <label class="setting select-row">
+          <span>Parallel chunks</span>
+          <select id="opt-concurrency">
+            <option value="1">1 — gentle</option>
+            <option value="2">2</option>
+            <option value="3">3 — default</option>
+            <option value="4">4</option>
+            <option value="6">6 — fastest</option>
+          </select>
+        </label>
+        <label class="setting select-row">
+          <span>Save-As dialog for big files</span>
+          <select id="opt-savedialog">
+            <option value="auto">Auto (≥ threshold)</option>
+            <option value="always">Always</option>
+            <option value="never">Never</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <span>v<span id="version">1.0.0</span> · works offline with your own Telegram session</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
